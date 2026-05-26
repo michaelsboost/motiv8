@@ -2,7 +2,7 @@
 
 *Free mindset switcher built for focus, discipline, resilience, and presence.*
 
-![Motiv8 Screenshot](imgs/screenshot.png)
+![Motiv8 Screenshot](imgs/screenshot.jpeg)
 
 [![MIT License](https://img.shields.io/github/license/michaelsboost/motiv8)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/michaelsboost/motiv8)](https://github.com/michaelsboost/motiv8/stargazers)
