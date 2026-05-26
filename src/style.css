@@ -1,0 +1,60 @@
+/* CSS Overrides */
+html, body {
+  height: 100%;
+  color: #e5e7eb;
+  background: #0c0c12;
+}
+/* Card glow effect - creates subtle lift and shadow on hover */
+.card-glow {
+  transition: all 0.25s ease;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.card-glow:hover {
+  box-shadow: 0 25px 40px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Active mode chip styling - gradient background for selected state */
+.chip-active {
+  background: linear-gradient(135deg, #3b3b5c, #2a2a40);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+  border-color: #6b6b9e;
+}
+
+/* Mode chip hover/tap feedback */
+.mode-chip {
+  transition: all 0.2s ease;
+}
+.mode-chip:active {
+  transform: scale(0.96);
+}
+
+/* Toast notification slide-in animation */
+.toast-slide {
+  animation: fadeSlide 0.3s ease forwards;
+}
+@keyframes fadeSlide {
+  0% { opacity: 0; transform: translateY(1rem); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Favorite item hover effect */
+.favorite-item {
+  transition: background 0.15s;
+}
+.favorite-item:hover {
+  background: #2d2d44;
+}
+
+/* Custom scrollbar styling for better aesthetics */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #1e1e2a;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a4a6a;
+  border-radius: 10px;
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <title>Motiv8 — Daily Motivation App & Mindset Switcher</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, interactive-widget=resizes-content">
+    <meta name="description" content="Motiv8 is a free daily motivation and mindset switcher app with Focus, Discipline, Stoic, Warrior, Confidence, Recovery, and Anti-Procrastination modes. No streaks. Just presence.">
+    <meta name="author" content="Michael Schwartz">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Motiv8 — Daily Motivation App & Mindset Switcher">
+    <meta name="theme-color" content="#13171f">
+    <meta name="apple-mobile-web-app-title" content="Motiv8 — Daily Motivation App & Mindset Switcher">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="msapplication-starturl" content="./index.html">
+    <meta name="msapplication-navbutton-color" content="#13171f">
+    <meta property="og:url" content="https://michaelsboost.com/motiv8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Motiv8 — Daily Motivation App & Mindset Switcher" />
+    <meta property="og:description" content="Motiv8 is a free daily motivation and mindset switcher app with Focus, Discipline, Stoic, Warrior, Confidence, Recovery, and Anti-Procrastination modes. No streaks. Just presence." />
+    <link rel="shortcut icon" type="image/x-icon" href="imgs/logo.svg">
+    <link rel="icon" type="image/svg+xml" href="imgs/logo.svg" />
+    <link rel="apple-touch-icon" href="imgs/logo.svg">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
+  
+    <link rel="stylesheet" href="src/style.css">
+  </head>
+  <body>
+
+<div x-data="motiv8App()" x-init="initApp()" class="max-w-5xl mx-auto px-4 sm:px-6 py-5 md:py-8 relative font-sans antialiased">
+  
+  <!-- ============================================= -->
+  <!-- TOAST NOTIFICATION COMPONENT                   -->
+  <!-- Shows temporary popup messages for user feedback -->
+  <!-- x-show controls visibility based on toast.show -->
+  <!-- x-transition adds smooth fade/slide animation   -->
+  <!-- ============================================= -->
+  <div x-show="toast.show" x-transition.duration.200ms="" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900/90 backdrop-blur-md border border-gray-700/60 rounded-full px-5 py-2.5 shadow-2xl flex items-center gap-2 text-sm font-medium" x-text="toast.message" style="display: none;"></div>
+
+  <!-- ============================================= -->
+  <!-- HEADER SECTION                                 -->
+  <!-- Displays app name with gradient text effect   -->
+  <!-- Tagline explains the app's purpose            -->
+  <!-- ============================================= -->
+  <div class="text-center mb-8 md:mb-10">
+    <div class="flex items-center justify-center flex-wrap">
+      <a href="https://github.com/michaelsboost/motiv8" target="_blank">
+        <svg class="w-60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475.89122 442.38333">
+          <defs id="defs1"><linearGradient id="linearGradient285"><stop style="stop-color:#0068dd;stop-opacity:1;" offset="0" id="stop285"></stop><stop style="stop-color:#64041f;stop-opacity:1;" offset="0.47448981" id="stop289"></stop><stop style="stop-color:#fd9c1d;stop-opacity:1;" offset="1" id="stop286"></stop></linearGradient><linearGradient id="linearGradient1"><stop style="stop-color:#f9fb82;stop-opacity:1;" offset="0" id="stop113"></stop><stop style="stop-color:#c55501;stop-opacity:1;" offset="1" id="stop114"></stop></linearGradient><linearGradient id="linearGradient11"><stop style="stop-color:#fbef87;stop-opacity:1;" offset="0" id="stop57"></stop><stop style="stop-color:#d62f13;stop-opacity:1;" offset="0.6507315" id="stop58"></stop><stop style="stop-color:#64041f;stop-opacity:1;" offset="1" id="stop59"></stop></linearGradient><linearGradient id="linearGradient33"><stop style="stop-color:#fa6d01;stop-opacity:1;" offset="0" id="stop34"></stop><stop style="stop-color:#a70a0f;stop-opacity:1;" offset="1" id="stop35"></stop></linearGradient><linearGradient id="linearGradient33-1"><stop style="stop-color:#3a0307;stop-opacity:1;" offset="0" id="stop31"></stop><stop style="stop-color:#93130e;stop-opacity:1;" offset="1" id="stop33"></stop></linearGradient><linearGradient id="linearGradient22"><stop style="stop-color:#fca703;stop-opacity:1;" offset="0" id="stop20"></stop><stop style="stop-color:#d62f13;stop-opacity:1;" offset="0.6507315" id="stop21"></stop><stop style="stop-color:#64041f;stop-opacity:1;" offset="1" id="stop22"></stop></linearGradient><radialGradient xlink:href="#linearGradient1" id="radialGradient2" cx="105.94843" cy="50.172459" fx="105.94843" fy="50.172459" r="26.287531" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-1.6555783,0.44361087,-0.48894265,-1.8247588,305.88581,94.725217)"></radialGradient><linearGradient xlink:href="#linearGradient11" id="linearGradient14" gradientUnits="userSpaceOnUse" x1="172.15475" y1="64.419502" x2="105.94843" y2="207.70436"></linearGradient><linearGradient xlink:href="#linearGradient22" id="linearGradient19" gradientUnits="userSpaceOnUse" x1="172.15475" y1="64.419502" x2="105.94843" y2="207.70436"></linearGradient><linearGradient xlink:href="#linearGradient33" id="linearGradient31" gradientUnits="userSpaceOnUse" x1="183.5117" y1="96.425446" x2="183.5117" y2="251.06726"></linearGradient><linearGradient xlink:href="#linearGradient33-1" id="linearGradient35" gradientUnits="userSpaceOnUse" x1="183.5117" y1="137.37929" x2="183.5117" y2="236.26881"></linearGradient><linearGradient xlink:href="#linearGradient11" id="linearGradient68" gradientUnits="userSpaceOnUse" x1="172.15475" y1="64.419502" x2="105.94843" y2="207.70436"></linearGradient><linearGradient xlink:href="#linearGradient22" id="linearGradient69" gradientUnits="userSpaceOnUse" x1="172.15475" y1="64.419502" x2="105.94843" y2="207.70436"></linearGradient><linearGradient xlink:href="#linearGradient33" id="linearGradient70" gradientUnits="userSpaceOnUse" x1="183.5117" y1="96.425446" x2="183.5117" y2="251.06726"></linearGradient><linearGradient xlink:href="#linearGradient33-1" id="linearGradient71" gradientUnits="userSpaceOnUse" x1="183.5117" y1="137.37929" x2="183.5117" y2="236.26881"></linearGradient><filter style="color-interpolation-filters:sRGB" id="filter111" x="0" y="0" width="1" height="1"><feColorMatrix type="hueRotate" values="235" result="color1" id="feColorMatrix110"></feColorMatrix><feColorMatrix type="saturate" values="1" result="color2" id="feColorMatrix111"></feColorMatrix></filter><filter style="color-interpolation-filters:sRGB" id="filter112" x="-0.21674999" y="-0.21674999" width="1.4335" height="1.4335"><feGaussianBlur stdDeviation="4.7481853" id="feGaussianBlur112" result="fbSourceGraphic"></feGaussianBlur><feColorMatrix result="fbSourceGraphicAlpha" in="fbSourceGraphic" values="0 0 0 -1 0 0 0 0 -1 0 0 0 0 -1 0 0 0 0 1 0" id="feColorMatrix270"></feColorMatrix><feComposite id="feComposite270" in2="fbSourceGraphic" operator="arithmetic" k1="7.84195" k2="0" result="composite1" in="fbSourceGraphic" k3="0" k4="0"></feComposite><feColorMatrix id="feColorMatrix271" in="composite1" values="1" type="saturate" result="colormatrix1"></feColorMatrix><feFlood id="feFlood271" flood-opacity="1" flood-color="rgb(252,255,142)" result="flood1"></feFlood><feBlend id="feBlend271" in="flood1" in2="colormatrix1" mode="multiply" result="blend1"></feBlend><feBlend id="feBlend272" in2="blend1" mode="screen" result="blend2"></feBlend><feColorMatrix id="feColorMatrix272" in="blend2" values="1" type="saturate" result="colormatrix2"></feColorMatrix><feComposite id="feComposite272" in="colormatrix2" in2="fbSourceGraphic" operator="in" result="composite2"></feComposite></filter><filter style="color-interpolation-filters:sRGB" id="filter114" x="-0.067333154" y="-0.067333154" width="1.1346663" height="1.1346663"><feGaussianBlur stdDeviation="1.5298576" id="feGaussianBlur114" result="fbSourceGraphic"></feGaussianBlur><feColorMatrix result="fbSourceGraphicAlpha" in="fbSourceGraphic" values="0 0 0 -1 0 0 0 0 -1 0 0 0 0 -1 0 0 0 0 1 0" id="feColorMatrix273"></feColorMatrix><feComposite id="feComposite273" in2="fbSourceGraphic" operator="arithmetic" k1="7.84195" k2="0" result="composite1" in="fbSourceGraphic" k3="0" k4="0"></feComposite><feColorMatrix id="feColorMatrix274" in="composite1" values="1" type="saturate" result="colormatrix1"></feColorMatrix><feFlood id="feFlood274" flood-opacity="1" flood-color="rgb(252,255,142)" result="flood1"></feFlood><feBlend id="feBlend274" in="flood1" in2="colormatrix1" mode="multiply" result="blend1"></feBlend><feBlend id="feBlend275" in2="blend1" mode="screen" result="blend2"></feBlend><feColorMatrix id="feColorMatrix275" in="blend2" values="1" type="saturate" result="colormatrix2"></feColorMatrix><feComposite id="feComposite275" in="colormatrix2" in2="fbSourceGraphic" operator="in" result="composite2"></feComposite></filter><filter style="color-interpolation-filters:sRGB" id="filter115" x="-0.016833288" y="-0.016833288" width="1.0336666" height="1.0336666"><feGaussianBlur stdDeviation="0.36875466" id="feGaussianBlur115" result="fbSourceGraphic"></feGaussianBlur><feColorMatrix result="fbSourceGraphicAlpha" in="fbSourceGraphic" values="0 0 0 -1 0 0 0 0 -1 0 0 0 0 -1 0 0 0 0 1 0" id="feColorMatrix267"></feColorMatrix><feComposite id="feComposite267" in2="fbSourceGraphic" operator="arithmetic" k1="7.84195" k2="0" result="composite1" in="fbSourceGraphic" k3="0" k4="0"></feComposite><feColorMatrix id="feColorMatrix268" in="composite1" values="1" type="saturate" result="colormatrix1"></feColorMatrix><feFlood id="feFlood268" flood-opacity="1" flood-color="rgb(252,255,142)" result="flood1"></feFlood><feBlend id="feBlend268" in="flood1" in2="colormatrix1" mode="multiply" result="blend1"></feBlend><feBlend id="feBlend269" in2="blend1" mode="screen" result="blend2"></feBlend><feColorMatrix id="feColorMatrix269" in="blend2" values="1" type="saturate" result="colormatrix2"></feColorMatrix><feComposite id="feComposite269" in="colormatrix2" in2="fbSourceGraphic" operator="in" result="composite2"></feComposite></filter><linearGradient xlink:href="#linearGradient285" id="linearGradient286" x1="-103.48855" y1="181.73497" x2="190.86655" y2="181.73497" gradientUnits="userSpaceOnUse"></linearGradient><linearGradient xlink:href="#linearGradient285-8" id="linearGradient286-7" x1="-103.48855" y1="181.73497" x2="190.86655" y2="181.73497" gradientUnits="userSpaceOnUse" gradientTransform="rotate(-19.549006,-1.5284357e-5,1.2060391e-5)"></linearGradient><linearGradient id="linearGradient285-8"><stop style="stop-color:#55a5ff;stop-opacity:1;" offset="0" id="stop285-4"></stop><stop style="stop-color:#6ef3a9;stop-opacity:1;" offset="0.47448981" id="stop289-0"></stop><stop style="stop-color:#ffffcd;stop-opacity:1;" offset="1" id="stop286-0"></stop></linearGradient><radialGradient xlink:href="#linearGradient1" id="radialGradient301" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-1.6555783,0.44361087,-0.48894265,-1.8247588,305.88581,94.725217)" cx="105.94843" cy="50.172459" fx="105.94843" fy="50.172459" r="26.287531"></radialGradient><filter style="color-interpolation-filters:sRGB" id="filter302" x="-0.14523488" y="-0.40745127" width="1.2904698" height="1.8149025"><feGaussianBlur stdDeviation="17.812761" id="feGaussianBlur302"></feGaussianBlur></filter><filter style="color-interpolation-filters:sRGB" id="filter322" x="-0.298873" y="-0.37208854" width="1.597746" height="1.7441771"><feGaussianBlur stdDeviation="30 30" result="blur" id="feGaussianBlur322"></feGaussianBlur></filter><linearGradient xlink:href="#linearGradient11" id="linearGradient322" gradientUnits="userSpaceOnUse" x1="172.15475" y1="64.419502" x2="105.94843" y2="207.70436"></linearGradient><linearGradient xlink:href="#linearGradient22" id="linearGradient323" gradientUnits="userSpaceOnUse" x1="172.15475" y1="64.419502" x2="105.94843" y2="207.70436"></linearGradient><linearGradient xlink:href="#linearGradient33" id="linearGradient324" gradientUnits="userSpaceOnUse" x1="183.5117" y1="96.425446" x2="183.5117" y2="251.06726"></linearGradient><linearGradient xlink:href="#linearGradient33-1" id="linearGradient325" gradientUnits="userSpaceOnUse" x1="183.5117" y1="137.37929" x2="183.5117" y2="236.26881"></linearGradient><linearGradient xlink:href="#linearGradient11" id="linearGradient326" gradientUnits="userSpaceOnUse" x1="172.15475" y1="64.419502" x2="105.94843" y2="207.70436"></linearGradient><linearGradient xlink:href="#linearGradient22" id="linearGradient327" gradientUnits="userSpaceOnUse" x1="172.15475" y1="64.419502" x2="105.94843" y2="207.70436"></linearGradient><linearGradient xlink:href="#linearGradient33" id="linearGradient328" gradientUnits="userSpaceOnUse" x1="183.5117" y1="96.425446" x2="183.5117" y2="251.06726"></linearGradient><linearGradient xlink:href="#linearGradient33-1" id="linearGradient329" gradientUnits="userSpaceOnUse" x1="183.5117" y1="137.37929" x2="183.5117" y2="236.26881"></linearGradient></defs><g id="layer1" transform="translate(153.06767,34.114694)"><g id="g302" transform="matrix(1.1285658,0,0,1.1285658,-12.815373,-18.206514)"><g id="g317" transform="translate(-1.0706805e-6)" style="display:inline;filter:url(#filter322)"><g id="g311" style="display:inline"><path style="display:inline;opacity:1;fill:url(#linearGradient322);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 122.67494,114.73154 55.88746,-56.827463 -75.70663,182.852973 10e-6,-84.66131 z" id="path307"></path><path style="display:inline;opacity:1;fill:url(#linearGradient323);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="M 189.09588,96.491592 178.5624,57.904077 102.85577,240.75705 150.34848,154.35612 Z" id="path308"></path><path style="display:inline;opacity:1;fill:url(#linearGradient324);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 189.09588,96.491592 -20.85798,30.586628 21.68781,109.54903 33.38256,14.77916 z" id="path309"></path><path style="display:inline;opacity:1;fill:url(#linearGradient325);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 150.55108,156.02954 17.68682,-28.95132 21.68781,109.54903 -28.90858,-13.09699 z" id="path310"></path><path style="display:inline;opacity:1;fill:#f3c66e;fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 122.67494,114.73154 55.88746,-56.827463 -52.76175,58.405983 -22.94487,45.35722 v -5.57154 z" id="path311"></path></g><g id="g316" style="display:inline;filter:url(#filter111)" transform="matrix(-1,0,0,1,205.71154,0)"><path style="display:inline;opacity:1;fill:url(#linearGradient326);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 122.67494,114.73154 55.88746,-56.827463 -75.70663,182.852973 10e-6,-84.66131 z" id="path312"></path><path style="display:inline;opacity:1;fill:url(#linearGradient327);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="M 189.09588,96.491592 178.5624,57.904077 102.85577,240.75705 150.34848,154.35612 Z" id="path313"></path><path style="display:inline;opacity:1;fill:url(#linearGradient328);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 189.09588,96.491592 -20.85798,30.586628 21.68781,109.54903 33.38256,14.77916 z" id="path314"></path><path style="display:inline;opacity:1;fill:url(#linearGradient329);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 150.55108,156.02954 17.68682,-28.95132 21.68781,109.54903 -28.90858,-13.09699 z" id="path315"></path><path style="display:inline;opacity:1;fill:#f3c66e;fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 122.67494,114.73154 55.88746,-56.827463 -52.76175,58.405983 -22.94487,45.35722 v -5.57154 z" id="path316"></path></g></g><g id="g115" style="display:inline"><circle style="display:inline;opacity:1;mix-blend-mode:normal;fill:#fefe0c;fill-opacity:1;stroke-width:0.513377;stroke-linecap:square;filter:url(#filter114)" id="circle112" cx="103.62894" cy="69.501526" r="27.264862"></circle><circle style="display:inline;opacity:1;mix-blend-mode:normal;fill:url(#radialGradient301);fill-opacity:1;stroke-width:0.494975;stroke-linecap:square;filter:url(#filter112)" id="path1" cx="103.62894" cy="69.501526" r="26.287531"></circle><circle style="display:inline;opacity:1;fill:url(#radialGradient2);fill-opacity:1;stroke-width:0.494975;stroke-linecap:square;filter:url(#filter115)" id="circle111" cx="103.62894" cy="69.501526" r="26.287531"></circle></g><g id="g41" style="display:inline"><path style="display:inline;opacity:1;fill:url(#linearGradient14);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 122.67494,114.73154 55.88746,-56.827463 -75.70663,182.852973 10e-6,-84.66131 z" id="path14"></path><path style="display:inline;opacity:1;fill:url(#linearGradient19);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="M 189.09588,96.491592 178.5624,57.904077 102.85577,240.75705 150.34848,154.35612 Z" id="path15"></path><path style="display:inline;opacity:1;fill:url(#linearGradient31);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 189.09588,96.491592 -20.85798,30.586628 21.68781,109.54903 33.38256,14.77916 z" id="path28"></path><path style="display:inline;opacity:1;fill:url(#linearGradient35);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 150.55108,156.02954 17.68682,-28.95132 21.68781,109.54903 -28.90858,-13.09699 z" id="path33"></path><path style="display:inline;opacity:1;fill:#f3c66e;fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 122.67494,114.73154 55.88746,-56.827463 -52.76175,58.405983 -22.94487,45.35722 v -5.57154 z" id="path56"></path></g><g id="g68" style="display:inline;filter:url(#filter111)" transform="matrix(-1,0,0,1,205.71154,0)"><path style="display:inline;opacity:1;fill:url(#linearGradient68);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 122.67494,114.73154 55.88746,-56.827463 -75.70663,182.852973 10e-6,-84.66131 z" id="path64"></path><path style="display:inline;opacity:1;fill:url(#linearGradient69);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="M 189.09588,96.491592 178.5624,57.904077 102.85577,240.75705 150.34848,154.35612 Z" id="path65"></path><path style="display:inline;opacity:1;fill:url(#linearGradient70);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 189.09588,96.491592 -20.85798,30.586628 21.68781,109.54903 33.38256,14.77916 z" id="path66"></path><path style="display:inline;opacity:1;fill:url(#linearGradient71);fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 150.55108,156.02954 17.68682,-28.95132 21.68781,109.54903 -28.90858,-13.09699 z" id="path67"></path><path style="display:inline;opacity:1;fill:#f3c66e;fill-opacity:1;stroke-width:0.312999;stroke-linecap:square" d="m 122.67494,114.73154 55.88746,-56.827463 -52.76175,58.405983 -22.94487,45.35722 v -5.57154 z" id="path68"></path></g><g id="g301"><path id="path302" style="display:inline;opacity:1;mix-blend-mode:normal;fill:#1a1a1a;stroke-width:0.308766;stroke-linecap:square;filter:url(#filter302)" transform="rotate(-19.549006)" d="m 190.86654,175.86487 c 0,35.96615 -54.4712,58.33113 -136.614807,58.33113 -82.143608,0 -150.757462,-25.62333 -157.495683,-60.95264 -4.21773,-22.11405 47.396797,-46.65164 55.619627,-43.73186 -101.955727,44.26031 25.947345,83.11474 85.532409,86.86416 72.084384,4.53595 184.731774,-25.05738 123.293054,-69.88123 0,0 29.66539,17.01102 29.6654,29.37044 z"></path><path id="path284" style="display:inline;opacity:1;fill:url(#linearGradient286);stroke-width:0.308766;stroke-linecap:square" transform="rotate(-19.549006)" d="m 190.86654,175.86487 c 0,35.96615 -54.4712,58.33113 -136.614807,58.33113 -82.143608,0 -150.757462,-25.62333 -157.495683,-60.95264 -4.21773,-22.11405 47.396797,-46.65164 55.619627,-43.73186 -101.955727,44.26031 25.947345,83.11474 85.532409,86.86416 72.084384,4.53595 184.731774,-25.05738 123.293054,-69.88123 0,0 29.66539,17.01102 29.6654,29.37044 z"></path><path id="path301" style="display:inline;fill:url(#linearGradient286-7);stroke-width:0.308766;stroke-linecap:square" d="M 112.26411,196.99545 C -74.401924,243.41397 -48.577163,161.19333 -1.5428234,137.9816 -82.811303,213.80627 50.720075,207.62293 108.125,191.21828 c 69.44691,-19.84589 165.6985,-85.42662 92.80274,-107.108428 66.6463,13.270334 16.32515,86.777878 -88.66363,112.885598 z"></path></g></g></g>
+        </svg>
+      </a>
+    </div>
+    <p class="text-gray-400 text-base -mt-8 tracking-wide">Choose the mindset you need right now</p>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- DAILY MOTIV8 SECTION                           -->
+  <!-- Shows a deterministic motivational message    -->
+  <!-- Based on current date (no streaks tracking)   -->
+  <!-- Changes automatically each day                -->
+  <!-- ============================================= -->
+  <div class="mb-9 bg-white/5 rounded-2xl border border-white/10 p-4 backdrop-blur-sm">
+    <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300 mb-2"><span>📅</span> Today’s Motiv8</div>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex-1">
+        <div class="text-sm text-gray-400 mb-1" x-text="dailyMeta.mode"></div>
+        <p class="text-xl md:text-2xl font-medium italic leading-relaxed text-gray-100" x-text="dailyMeta.message">—</p>
+      </div>
+      <span class="text-3xl opacity-30 hidden sm:block">✨</span>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- SEARCH/FILTER BAR                              -->
+  <!-- Allows users to search modes or message text  -->
+  <!-- x-model binds input to searchQuery variable   -->
+  <!-- @keyup.enter triggers search on Enter key     -->
+  <!-- ============================================= -->
+  <div class="flex flex-col sm:flex-row gap-3 mb-6">
+    <div class="relative flex-1">
+      <input type="text" x-model="searchQuery" placeholder="🔍 Search modes or motivator text..." @keyup.enter="performSearch" class="w-full bg-[#1a1a2a] border border-gray-700 rounded-xl py-2.5 px-4 pr-24 text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition">
+      <div class="absolute right-1 top-1 bottom-1 flex gap-1">
+        <button @click="performSearch" class="bg-indigo-600 hover:bg-indigo-500 px-4 rounded-lg text-sm font-medium transition">Find</button>
+        <button @click="clearSearch" class="bg-gray-700 hover:bg-gray-600 px-3 rounded-lg text-sm transition">Clear</button>
+      </div>
+    </div>
+    <button @click="shuffleAll" class="bg-gradient-to-r from-purple-700 to-indigo-800 hover:from-purple-600 hover:to-indigo-700 px-5 py-2.5 rounded-xl font-semibold shadow-lg transition flex items-center justify-center gap-2">🎲 Shuffle All</button>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- MODE CHIPS / BUTTONS                           -->
+  <!-- Displays all available mindset modes          -->
+  <!-- Filtered by search query (filteredModes getter)-->
+  <!-- Active mode gets special styling              -->
+  <!-- ============================================= -->
+  <div class="mb-7">
+    <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
+      <template x-for="mode in filteredModes" :key="mode">
+        <button @click="selectMode(mode)" :class="{'chip-active border-indigo-400/60 text-white shadow-md': activeMode === mode, 'bg-[#1e1e2e] border-gray-700 text-gray-300 hover:bg-[#2a2a3a]': activeMode !== mode}" class="mode-chip px-4 py-2 rounded-full text-sm font-medium border transition-all duration-150 backdrop-blur-sm">
+          <span x-text="mode"></span>
+        </button>
+      </template>
+      <!-- Empty state when no modes match search -->
+      <div x-show="filteredModes.length === 0" class="text-gray-500 text-sm italic py-2">✨ No modes match your search</div>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- MAIN MOTIVATOR CARD                            -->
+  <!-- Displays the current message for selected mode-->
+  <!-- Features:                                      -->
+  <!-- - New motivator button (refresh)              -->
+  <!-- - Favorite button (save to favorites)         -->
+  <!-- - Share button (web share API or clipboard)   -->
+  <!-- - Large typography for emphasis               -->
+  <!-- ============================================= -->
+  <div class="relative group mb-7">
+    <!-- Background glow effect -->
+    <div class="absolute -inset-0.5 bg-gradient-to-r from-amber-500/20 via-indigo-500/20 to-cyan-500/20 rounded-2xl blur-xl opacity-70"></div>
+    <div class="relative bg-[#0f0f17]/90 backdrop-blur-md rounded-2xl border border-gray-800 p-6 md:p-9 card-glow">
+      <div class="flex justify-between items-start flex-wrap gap-3 mb-4">
+        <span class="text-xs font-mono bg-white/10 px-3 py-1 rounded-full uppercase tracking-wider" x-text="activeMode"></span>
+        <div class="flex gap-2">
+          <button @click="randomMessageFromMode" class="p-2 rounded-full bg-gray-800/70 hover:bg-gray-700 transition" title="New motivator">🔄</button>
+          <button @click="favoriteCurrent" class="p-2 rounded-full bg-amber-500/10 hover:bg-amber-500/20 transition" title="Save to favorites">⭐</button>
+          <button @click="shareMessage" class="p-2 rounded-full bg-sky-500/10 hover:bg-sky-500/20 transition" title="Share">📤</button>
+        </div>
+      </div>
+      <p class="text-2xl md:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight text-white my-5 md:my-7" x-text="currentMessage"></p>
+      <div class="flex flex-wrap justify-between items-center mt-4 gap-3">
+        <div class="flex gap-2">
+          <button @click="randomMessageFromMode" class="text-sm bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-2 transition">🎲 Random</button>
+        </div>
+        <div class="text-xs text-gray-500">⚡ Motiv8 mindset</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- DONATE BUTTON                                  -->
+  <!-- Supports the developer (placeholder link)     -->
+  <!-- Opens in new tab for better UX                -->
+  <!-- ============================================= -->
+  <div class="flex justify-end mb-7">
+    <a href="https://example.com/donate" target="_blank" class="inline-flex items-center gap-2 bg-amber-800/30 hover:bg-amber-700/40 text-amber-200 px-5 py-2 rounded-full text-sm font-medium border border-amber-700/40 transition">❤️ Donate</a>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- FAVORITES SECTION                              -->
+  <!-- Displays saved motivators from localStorage   -->
+  <!-- Features:                                      -->
+  <!-- - Click any favorite to load it               -->
+  <!-- - Remove individual favorites                 -->
+  <!-- - Clear all favorites button                  -->
+  <!-- - Persistent storage across browser sessions  -->
+  <!-- ============================================= -->
+  <div class="mt-8 bg-[#0b0b12]/70 rounded-2xl border border-gray-800/80 overflow-hidden">
+    <div class="flex items-center justify-between p-4 border-b border-gray-800/70">
+      <div class="flex items-center gap-2"><span class="text-xl">⭐</span><span class="font-bold text-gray-200">Favorites</span><span x-show="favorites.length" class="text-xs bg-indigo-500/30 px-2 py-0.5 rounded-full" x-text="favorites.length"></span></div>
+      <button @click="clearAllFavorites" x-show="favorites.length &gt; 0" class="text-xs text-red-400 hover:text-red-300 transition">Remove all</button>
+    </div>
+    <!-- Empty state -->
+    <div x-show="favorites.length === 0" class="p-8 text-center text-gray-500 text-sm italic">✨ No favorites yet. Click the ⭐ star on any motivator.</div>
+    <!-- Favorites list -->
+    <div x-show="favorites.length &gt; 0" class="divide-y divide-gray-800/50 max-h-64 overflow-y-auto">
+      <template x-for="(fav, idx) in favorites" :key="idx">
+        <div class="favorite-item p-3 flex items-start justify-between gap-3 hover:bg-white/5 transition">
+          <div class="flex-1 cursor-pointer" @click="loadFavorite(fav)">
+            <div class="text-xs text-indigo-300 font-mono" x-text="fav.mode"></div>
+            <p class="text-sm text-gray-200 line-clamp-2" x-text="fav.text"></p>
+          </div>
+          <button @click.stop="removeFavorite(idx)" class="text-gray-500 hover:text-red-400 text-sm px-2">✕</button>
+        </div>
+      </template>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- FOOTER                                         -->
+  <!-- Simple attribution and tagline                -->
+  <!-- ============================================= -->
+  <footer class="text-center text-gray-500 text-xs mt-10 pt-4 border-t border-white/5">
+    <p>Motiv8 — Mindset switcher • No streaks, only presence</p>
+  </footer>
+</div>
+
+<script src="https://michaelsboost.com/TailwindCSSMod/tailwind-mod.min.js"></script>
+    
+<script src="dist/script.js"></script>
+  </body>
+</html>
